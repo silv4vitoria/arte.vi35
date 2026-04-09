@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArteLink • Encontros de Arte pelo Mundo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+       
+        :root {
+            --primary: #8b5cf6;
+        }
+       
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+       
+        .tailwind-ready {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+       
+        .logo-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+        }
+       
+        .phone-frame {
+            box-shadow: 0 0 0 12px #111827,
+                        0 0 0 16px #1f2937,
+                        25px 25px 50px -12px rgb(139 92 246);
+        }
+       
+        .map-bg {
+            background: linear-gradient(180deg, #0ea5e9 0%, #22d3ee 100%);
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3) 2px, transparent 0),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.3) 2px, transparent 0),
+                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.2) 3px, transparent 0);
+            background-size: 80px 80px;
+        }
+       
+        .pin {
+            animation: pin-bounce 2s infinite;
+        }
+       
+        @keyframes pin-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+       
+        .section-header {
+            position: relative;
+        }
+       
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: #8b5cf6;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+
+        /* NOVO: Estilos para as artes famosas */
+        .art-card {
+            transition: all 0.4s ease;
+        }
+        .art-card:hover {
+            transform: translateY(-12px) scale(1.04);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        .modal-art {
+            animation: fadeInModal 0.3s ease;
+        }
+    </style>
+</head>
+<body class="tailwind-ready">
+    <!-- NAVBAR (mantido exatamente igual) -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-violet-600 to-pink-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner">
+                        🎨
+                    </div>
+                    <h1 class="logo-font text-3xl font-bold tracking-tight text-gray-900">ArteLink</h1>
+                </div>
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-8 text-gray-700 font-medium">
+                    <a href="#" class="hover:text-violet-600 flex items-center gap-1">
+                        <i class="fa-solid fa-map"></i>
+                        Mapa Global
+                    </a>
+                    <a href="#" class="hover:text-violet-600 flex items-center gap-1">
+                        <i class="fa-solid fa-calendar"></i>
+                        Encontros
+                    </a>
+                    <a href="#" class="hover:text-violet-600 flex items-center gap-1">
+                        <i class="fa-solid fa-comments"></i>
+                        Chat
+                    </a>
+                    <a href="#" class="hover:text-violet-600 flex items-center gap-1">
+                        <i class="fa-solid fa-users"></i>
+                        Comunidade
+                    </a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="fakeDownload()"
+                            class="px-6 py-2.5 bg-white border border-gray-300 rounded-3xl font-semibold flex items-center gap-2 hover:border-violet-300">
+                        <i class="fa-solid fa-apple"></i>
+                        <span class="hidden sm:inline">App Store</span>
+                    </button>
+                    <button onclick="fakeDownload()"
+                            class="px-6 py-2.5 bg-black text-white rounded-3xl font-semibold flex items-center gap-2 hover:bg-gray-800">
+                        <i class="fa-brands fa-google-play"></i>
+                        <span class="hidden sm:inline">Google Play</span>
+                    </button>
+                   
+                    <button class="md:hidden text-2xl text-gray-700">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO (mantido exatamente igual) -->
+    <header class="hero-bg text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-3xl text-sm font-medium">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+                    </span>
+                    NOVO: Mais de 87.000 obras mapeadas no mundo todo!
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter logo-font">
+                    Encontre a arte.<br>Conecte pessoas.<br>Viva o encontro.
+                </h1>
+               
+                <p class="text-xl md:text-2xl text-white/90 max-w-md">
+                    Baixe o app e descubra onde cada obra de arte está no planeta.
+                    Marque encontros, converse em tempo real e crie memórias com amantes da arte do mundo inteiro.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="fakeDownload()"
+                            class="flex-1 md:flex-none bg-white text-violet-700 hover:bg-amber-100 font-semibold text-xl py-5 px-10 rounded-3xl flex items-center justify-center gap-3 shadow-xl">
+                        <i class="fa-solid fa-download text-2xl"></i>
+                        BAIXAR GRÁTIS
+                    </button>
+                   
+                    <div class="flex items-center gap-3 text-white/80 text-sm">
+                        <div class="flex -space-x-4">
+                            <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-lg">🇧🇷</div>
+                            <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-lg">🇫🇷</div>
+                            <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-lg">🇯🇵</div>
+                        </div>
+                        <div>
+                            Já somos<br>
+                            <span class="font-semibold text-white">142.837 artistas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-8 text-sm">
+                    <div class="flex items-center gap-1">
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <span class="ml-2">4.98 • 12k avaliações</span>
+                    </div>
+                    <div class="h-3 w-px bg-white/30"></div>
+                    <p class="flex items-center gap-2">
+                        <i class="fa-solid fa-globe"></i>
+                        Disponível em 187 países
+                    </p>
+                </div>
+            </div>
+
+            <!-- Phone Mockup (mantido igual) -->
+            <div class="relative flex justify-center">
+                <div class="phone-frame w-80 h-[620px] bg-gray-900 rounded-[52px] p-3 relative overflow-hidden">
+                    <div class="w-full h-full bg-white rounded-[42px] overflow-hidden relative flex flex-col">
+                        <div class="bg-gradient-to-r from-violet-600 to-pink-500 text-white px-6 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">🎨</span>
+                                <span class="font-bold text-xl">ArteLink</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                                <i class="fa-solid fa-user text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 map-bg p-4 relative">
+                            <div class="text-center mb-3 text-white font-semibold text-lg drop-shadow-md">Mapa ao vivo</div>
+                            <div class="absolute left-[22%] top-[25%] text-4xl pin">📍</div>
+                            <div class="absolute left-[22%] top-[25%] text-white text-xs font-bold mt-8 ml-1 bg-white/90 text-violet-700 px-2 py-px rounded-full shadow">São Paulo<br><span class="text-[10px]">Street Art • 8 pessoas</span></div>
+                            <div class="absolute left-[65%] top-[38%] text-4xl pin">📍</div>
+                            <div class="absolute left-[65%] top-[38%] text-white text-xs font-bold mt-8 ml-1 bg-white/90 text-violet-700 px-2 py-px rounded-full shadow">Paris<br><span class="text-[10px]">Louvre • 23 online</span></div>
+                            <div class="absolute left-[15%] top-[65%] text-4xl pin">📍</div>
+                            <div class="absolute left-[15%] top-[65%] text-white text-xs font-bold mt-8 ml-1 bg-white/90 text-violet-700 px-2 py-px rounded-full shadow">Rio de Janeiro<br><span class="text-[10px]">Cristo • Encontro hoje</span></div>
+                            <div class="absolute left-[78%] top-[72%] text-4xl pin">📍</div>
+                            <div class="absolute left-[78%] top-[72%] text-white text-xs font-bold mt-8 ml-1 bg-white/90 text-violet-700 px-2 py-px rounded-full shadow">Tóquio<br><span class="text-[10px]">Exposição digital</span></div>
+                            <div class="absolute bottom-8 right-6 bg-white rounded-3xl shadow-xl p-4 max-w-[160px]">
+                                <div class="flex items-center gap-2 text-sm">
+                                    <div class="w-7 h-7 bg-pink-400 rounded-2xl flex items-center justify-center text-white text-lg">🧑‍🎨</div>
+                                    <div>
+                                        <p class="font-semibold">Lucas (NY)</p>
+                                        <p class="text-xs text-gray-500">Ei! Estou no MoMA agora. Quer marcar um encontro?</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-14 bg-white border-t flex items-center justify-around text-3xl text-gray-400">
+                            <i class="fa-solid fa-map text-violet-600"></i>
+                            <i class="fa-solid fa-calendar"></i>
+                            <i class="fa-solid fa-comments"></i>
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BAR, FEATURES, COMO FUNCIONA, DEMO MAPA (mantidos exatamente iguais) -->
+    <!-- ... (todo o código anterior continua igual até o final da seção DEMO MAPA) ... -->
+
+    <!-- TRUST BAR -->
+    <div class="bg-white py-5 border-b">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center items-center gap-x-12 gap-y-4 text-gray-400 text-sm font-medium">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-green-500"></i> App Store #1 em Arte</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-green-500"></i> 4.98 no Google Play</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-green-500"></i> Mais de 1 milhão de downloads</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-green-500"></i> Usado em 187 países</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <span class="px-4 py-1 bg-violet-100 text-violet-700 rounded-3xl text-sm font-semibold">RECURSOS INCRÍVEIS</span>
+            <h2 class="text-5xl font-bold mt-4 logo-font">Tudo que você precisa para viver a arte</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl border border-transparent hover:border-violet-200 group">
+                <div class="w-14 h-14 bg-gradient-to-br from-sky-400 to-cyan-500 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110">🌍</div>
+                <h3 class="text-2xl font-semibold mb-3">Mapa Global de Artes</h3>
+                <p class="text-gray-600">Veja em tempo real onde estão as obras, galerias, street arts e exposições em qualquer lugar do planeta. Filtros por estilo, artista ou data.</p>
+                <div class="mt-8 text-violet-600 font-medium flex items-center gap-2">
+                    Explorar mapa <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl border border-transparent hover:border-violet-200 group">
+                <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110">📅</div>
+                <h3 class="text-2xl font-semibold mb-3">Marque Encontros</h3>
+                <p class="text-gray-600">Encontre outras pessoas que estão perto da mesma obra ou evento. Escolha data, horário e confirme o encontro com um clique.</p>
+                <div class="mt-8 text-violet-600 font-medium flex items-center gap-2">
+                    Agendar agora <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl border border-transparent hover:border-violet-200 group">
+                <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-rose-500 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110">💬</div>
+                <h3 class="text-2xl font-semibold mb-3">Chat em Tempo Real</h3>
+                <p class="text-gray-600">Converse diretamente dentro do app. Envie fotos das obras, combine detalhes do encontro e faça amizades que duram para sempre.</p>
+                <div class="mt-8 text-violet-600 font-medium flex items-center gap-2">
+                    Abrir chat <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="bg-gray-50 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold logo-font">Em 4 passos você já está no encontro</h2>
+                <p class="text-xl text-gray-600 mt-3">Simples, rápido e mágico</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 rounded-2xl bg-white shadow flex items-center justify-center text-4xl mb-4">1️⃣</div>
+                    <h4 class="font-semibold text-xl">Baixe o app</h4>
+                    <p class="text-gray-500 mt-2">Grátis na App Store e Google Play</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 rounded-2xl bg-white shadow flex items-center justify-center text-4xl mb-4">2️⃣</div>
+                    <h4 class="font-semibold text-xl">Explore o mapa</h4>
+                    <p class="text-gray-500 mt-2">Veja todas as artes perto de você ou em qualquer lugar do mundo</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 rounded-2xl bg-white shadow flex items-center justify-center text-4xl mb-4">3️⃣</div>
+                    <h4 class="font-semibold text-xl">Conecte-se</h4>
+                    <p class="text-gray-500 mt-2">Encontre pessoas que amam a mesma arte que você</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-16 h-16 rounded-2xl bg-white shadow flex items-center justify-center text-4xl mb-4">4️⃣</div>
+                    <h4 class="font-semibold text-xl">Marque e converse</h4>
+                    <p class="text-gray-500 mt-2">Agende o encontro e converse dentro do app</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO MAPA (mantido igual) -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <div class="px-8 pt-8 pb-4 flex items-center justify-between border-b">
+                <div>
+                    <h2 class="text-4xl font-bold logo-font">Mapa ao vivo • 8.742 pessoas online agora</h2>
+                    <p class="text-gray-600">Toque em qualquer pin para ver quem está por perto</p>
+                </div>
+                <div class="flex items-center gap-2 bg-violet-100 text-violet-700 px-5 h-10 rounded-3xl text-sm font-medium">
+                    <i class="fa-solid fa-filter"></i>
+                    Filtrar por estilo: Todos
+                </div>
+            </div>
+            <div class="map-bg h-96 relative flex items-center justify-center overflow-hidden">
+                <div class="text-white text-6xl font-bold opacity-20 logo-font absolute top-8 left-8">MUNDO</div>
+                <div class="absolute left-1/4 top-1/3 text-5xl pin cursor-pointer" onclick="showFakeModal('São Paulo, Brasil - Street Art do Banksy')">
+                    📍
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full text-[10px]">23</span>
+                </div>
+                <div class="absolute left-2/3 top-1/4 text-5xl pin cursor-pointer" onclick="showFakeModal('Paris, França - Louvre')">
+                    📍
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full text-[10px]">41</span>
+                </div>
+                <div class="absolute left-1/5 bottom-1/3 text-5xl pin cursor-pointer" onclick="showFakeModal('Nova York, EUA - MoMA')">
+                    📍
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full text-[10px]">18</span>
+                </div>
+                <div class="absolute right-1/4 bottom-1/4 text-5xl pin cursor-pointer" onclick="showFakeModal('Tóquio, Japão - Exposição digital')">
+                    📍
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full text-[10px]">9</span>
+                </div>
+                <div class="absolute left-3/4 top-2/3 text-5xl pin cursor-pointer" onclick="showFakeModal('Sydney, Austrália - Ópera House')">
+                    📍
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full text-[10px]">12</span>
+                </div>
+                <div class="absolute text-white/90 bottom-8 left-8 bg-white/20 backdrop-blur-md px-6 py-3 rounded-3xl flex items-center gap-3 text-sm font-medium">
+                    <div class="flex items-center gap-1">
+                        <span class="text-2xl">🎨</span>
+                        142 obras ao vivo
+                    </div>
+                    <div class="w-px h-6 bg-white/40"></div>
+                    <div>Próximo encontro em <span class="font-bold">47 minutos</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: ARTES FAMOSAS (adicionada aqui) -->
+    <section class="max-w-7xl mx-auto px-6 py-20 bg-gray-50">
+        <div class="text-center mb-12">
+            <span class="px-4 py-1 bg-violet-100 text-violet-700 rounded-3xl text-sm font-semibold">DESTAQUES</span>
+            <h2 class="text-5xl font-bold mt-4 logo-font">Artes Famosas do Mundo no ArteLink</h2>
+            <p class="text-xl text-gray-600 mt-3">Clique em qualquer obra para ver informações completas e marcar um encontro</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Obra 1 -->
+            <div onclick="showArtModal(0)" class="art-card bg-white rounded-3xl overflow-hidden shadow-xl cursor-pointer">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" 
+                     class="w-full h-64 object-cover" alt="Mona Lisa">
+                <div class="p-6">
+                    <h3 class="font-semibold text-2xl">Mona Lisa</h3>
+                    <p class="text-violet-600">Leonardo da Vinci • Louvre, Paris</p>
+                    <p class="text-sm text-gray-600 mt-3 line-clamp-3">O sorriso mais famoso da história da arte. Mais de 10 milhões de pessoas visitam o Louvre todos os anos para vê-la.</p>
+                    <div class="mt-6 flex justify-between items-center text-xs font-medium">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-users"></i> 347 pessoas online</span>
+                        <span class="text-emerald-600">Encontro hoje às 15h</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Obra 2 -->
+            <div onclick="showArtModal(1)" class="art-card bg-white rounded-3xl overflow-hidden shadow-xl cursor-pointer">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/The_Starry_Night.jpg/1280px-The_Starry_Night.jpg" 
+                     class="w-full h-64 object-cover" alt="Noite Estrelada">
+                <div class="p-6">
+                    <h3 class="font-semibold text-2xl">Noite Estrelada</h3>
+                    <p class="text-violet-600">Vincent van Gogh • MoMA, Nova York</p>
+                    <p class="text-sm text-gray-600 mt-3 line-clamp-3">Uma das pinturas mais icônicas do mundo. O céu turbulento reflete a genialidade de Van Gogh.</p>
+                    <div class="mt-6 flex justify-between items-center text-xs font-medium">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-users"></i> 189 pessoas online</span>
+                        <span class="text-emerald-600">Encontro amanhã</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Obra 3 -->
+            <div onclick="showArtModal(2)" class="art-card bg-white rounded-3xl overflow-hidden shadow-xl cursor-pointer">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Banksy_Girl_with_Balloon.jpg/800px-Banksy_Girl_with_Balloon.jpg" 
+                     class="w-full h-64 object-cover" alt="Girl with Balloon">
+                <div class="p-6">
+                    <h3 class="font-semibold text-2xl">Girl with Balloon</h3>
+                    <p class="text-violet-600">Banksy • Londres (Street Art)</p>
+                    <p class="text-sm text-gray-600 mt-3 line-clamp-3">Um ícone da arte urbana contemporânea. Simboliza esperança e liberdade. Muitos encontros acontecem perto de réplicas.</p>
+                    <div class="mt-6 flex justify-between items-center text-xs font-medium">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-users"></i> 92 pessoas online</span>
+                        <span class="text-emerald-600">Encontro em 2h</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Obra 4 -->
+            <div onclick="showArtModal(3)" class="art-card bg-white rounded-3xl overflow-hidden shadow-xl cursor-pointer">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Cristo_Redentor_-_Rio_de_Janeiro%2C_Brazil_-_ panoramio.jpg/800px-Cristo_Redentor_-_Rio_de_Janeiro%2C_Brazil_-_ panoramio.jpg" 
+                     class="w-full h-64 object-cover" alt="Cristo Redentor">
+                <div class="p-6">
+                    <h3 class="font-semibold text-2xl">Cristo Redentor</h3>
+                    <p class="text-violet-600">Rio de Janeiro, Brasil</p>
+                    <p class="text-sm text-gray-600 mt-3 line-clamp-3">Uma das 7 maravilhas do mundo moderno. Arte monumental que atrai milhões de visitantes e encontros todos os anos.</p>
+                    <div class="mt-6 flex justify-between items-center text-xs font-medium">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-users"></i> 214 pessoas online</span>
+                        <span class="text-emerald-600">Encontro hoje</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS, FINAL CTA e FOOTER (mantidos exatamente iguais) -->
+    <!-- ... (o resto do código original continua aqui) ... -->
+
+    <!-- TESTIMONIALS -->
+    <section class="max-w-7xl mx-auto px-6 py-16 bg-gradient-to-b from-transparent via-violet-50 to-transparent">
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold logo-font">O que as pessoas estão falando</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <p class="italic">"Marquei meu primeiro encontro de arte em Barcelona usando o ArteLink. Conheci 4 pessoas incríveis e viramos grandes amigos!"</p>
+                <div class="flex items-center gap-3 mt-8">
+                    <div class="w-10 h-10 bg-orange-300 rounded-2xl"></div>
+                    <div>
+                        <div class="font-semibold">Mariana Costa</div>
+                        <div class="text-sm text-gray-500">São Paulo • 3 dias atrás</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <p class="italic">"O chat é incrível! Já conversei com uma artista japonesa sobre a mesma exposição que eu estava visitando em Kyoto. Mágico!"</p>
+                <div class="flex items-center gap-3 mt-8">
+                    <div class="w-10 h-10 bg-teal-300 rounded-2xl"></div>
+                    <div>
+                        <div class="font-semibold">João Mendes</div>
+                        <div class="text-sm text-gray-500">Curitiba • 1 semana atrás</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <p class="italic">"Encontrei uma obra de arte escondida em Lisboa só porque alguém marcou um pin no app. Melhor app que já usei na vida."</p>
+                <div class="flex items-center gap-3 mt-8">
+                    <div class="w-10 h-10 bg-purple-300 rounded-2xl"></div>
+                    <div>
+                        <div class="font-semibold">Laura Ferreira</div>
+                        <div class="text-sm text-gray-500">Lisboa • Ontem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-violet-600 to-pink-500 text-white rounded-3xl m-6 p-16 text-center">
+        <h2 class="text-5xl font-bold logo-font">Pronto para encontrar sua próxima obra e sua próxima amizade?</h2>
+        <p class="text-2xl mt-6 text-white/90">Baixe agora e comece a viver a arte de verdade.</p>
+        <div class="flex justify-center gap-6 mt-12">
+            <button onclick="fakeDownload()" 
+                    class="flex items-center gap-4 bg-white text-violet-700 text-2xl font-semibold px-10 py-6 rounded-3xl hover:scale-105">
+                <i class="fa-solid fa-download"></i>
+                <div>
+                    <div class="text-sm font-normal text-gray-500">Disponível na</div>
+                    APP STORE
+                </div>
+            </button>
+            <button onclick="fakeDownload()" 
+                    class="flex items-center gap-4 bg-white text-violet-700 text-2xl font-semibold px-10 py-6 rounded-3xl hover:scale-105">
+                <i class="fa-brands fa-google-play"></i>
+                <div>
+                    <div class="text-sm font-normal text-gray-500">Disponível no</div>
+                    GOOGLE PLAY
+                </div>
+            </button>
+        </div>
+        <p class="text-sm mt-8 text-white/70">Zero custo • Sem anúncios • Apenas arte e conexões verdadeiras</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="text-4xl">🎨</div>
+                    <h1 class="logo-font text-4xl">ArteLink</h1>
+                </div>
+                <p class="text-gray-400">O app que transforma o mundo em uma grande galeria de encontros.</p>
+            </div>
+            <div>
+                <h5 class="uppercase text-sm mb-4 text-gray-400 font-medium">Produto</h5>
+                <ul class="space-y-3 text-gray-300">
+                    <li><a href="#" class="hover:text-white">Mapa Global</a></li>
+                    <li><a href="#" class="hover:text-white">Encontros</a></li>
+                    <li><a href="#" class="hover:text-white">Chat</a></li>
+                    <li><a href="#" class="hover:text-white">Comunidade</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="uppercase text-sm mb-4 text-gray-400 font-medium">Empresa</h5>
+                <ul class="space-y-3 text-gray-300">
+                    <li><a href="#" class="hover:text-white">Sobre nós</a></li>
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                    <li><a href="#" class="hover:text-white">Carreiras</a></li>
+                    <li><a href="#" class="hover:text-white">Contato</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="uppercase text-sm mb-4 text-gray-400 font-medium">Baixe agora</h5>
+                <div class="flex gap-3">
+                    <button onclick="fakeDownload()" class="flex-1 bg-white/10 hover:bg-white/20 border border-white/30 rounded-3xl py-4 flex flex-col items-center text-sm">
+                        <i class="fa-solid fa-apple text-2xl"></i>
+                        App Store
+                    </button>
+                    <button onclick="fakeDownload()" class="flex-1 bg-white/10 hover:bg-white/20 border border-white/30 rounded-3xl py-4 flex flex-col items-center text-sm">
+                        <i class="fa-brands fa-google-play text-2xl"></i>
+                        Google Play
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-8">© 2026 ArteLink. Feito com ❤️ para quem ama arte.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL (melhorado para mostrar imagens e informações das artes) -->
+    <div id="modal" onclick="if(event.target.id === 'modal') hideModal()" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-white rounded-3xl max-w-2xl w-full mx-4 p-8 modal-art">
+            <div id="modal-content" class="text-center"></div>
+            <button onclick="hideModal()" 
+                    class="mt-8 w-full py-4 bg-violet-600 text-white font-semibold rounded-3xl">Fechar e voltar ao app</button>
+        </div>
+    </div>
+
+    <script>
+        function tailwindInit() {
+            console.log('%c✅ Página ArteLink com Artes Famosas carregada com sucesso!', 'background: #8b5cf6; color: white; padding: 4px 8px; border-radius: 4px;')
+        }
+       
+        function fakeDownload() {
+            const btns = document.querySelectorAll('button')
+            btns.forEach(btn => {
+                if (btn.textContent.includes('BAIXAR') || btn.textContent.includes('App Store') || btn.textContent.includes('Google Play')) {
+                    const original = btn.innerHTML
+                    btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> Baixando...`
+                    setTimeout(() => {
+                        btn.innerHTML = original
+                        alert('🎉 Parabéns! O app ArteLink foi “baixado” (demo). No mundo real, você encontraria o app na loja oficial.')
+                    }, 1800)
+                }
+            })
+        }
+
+        // Dados das artes famosas
+        const artesFamosas = [
+            {
+                titulo: "Mona Lisa",
+                autor: "Leonardo da Vinci",
+                local: "Louvre, Paris",
+                descricao: "Pintada entre 1503 e 1519, é a obra mais famosa do mundo. Seu olhar enigmático atrai milhões de visitantes todos os anos. No ArteLink você pode marcar encontros bem em frente a ela!",
+                img:https://share.google/eHMNO8gBMBjarovGJ
+            },
+            {
+                titulo: "Noite Estrelada",
+                autor: "Vincent van Gogh",
+                local: "MoMA, Nova York",
+                descricao: "Uma das pinturas mais reconhecidas da história da arte. O céu turbulento e as estrelas brilhantes refletem o gênio de Van Gogh. Perfeita para um encontro romântico no MoMA.",
+                img:https://share.google/umyIBkIOjpXiZLV7a
+            },
+            {
+                titulo: "Girl with Balloon",
+                autor: "Banksy",
+                local: "Londres (Street Art)",
+                descricao: "Ícone da arte urbana contemporânea. Simboliza esperança, perda e liberdade. Muitos usuários do ArteLink marcam encontros perto de réplicas ou murais originais.",
+                img: https://share.google/dKkcNuLtiRSRJ4ExK
+            },
+            {
+                titulo: "Cristo Redentor",
+                autor: "Arte Monumental",
+                local: "Rio de Janeiro, Brasil",
+                descricao: "Uma das 7 maravilhas do mundo moderno. Com 38 metros de altura, oferece uma vista incrível da cidade. Milhares de encontros artísticos acontecem aqui todos os dias!",
+                img: https://share.google/c5RYtqB5nrz0tBknR
+            }
+        ]
+
+        function showArtModal(index) {
+            const arte = artesFamosas[index]
+            const modal = document.getElementById('modal')
+            const content = document.getElementById('modal-content')
+            
+            content.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <img src="${arte.img}" alt="${arte.titulo}" 
+                         class="w-full max-h-96 object-cover rounded-3xl shadow-md mb-6">
+                    <h3 class="text-4xl font-bold mb-1">${arte.titulo}</h3>
+                    <p class="text-violet-600 text-xl">${arte.autor} • ${arte.local}</p>
+                    <p class="mt-6 text-gray-600 leading-relaxed text-lg">${arte.descricao}</p>
+                    
+                    <div class="mt-8 w-full bg-gray-100 rounded-3xl p-6 text-left">
+                        <div class="flex items-center justify-between text-sm">
+                            <div><i class="fa-solid fa-users text-violet-600"></i> <span class="font-semibold">${Math.floor(Math.random()*300) + 80} pessoas online agora</span></div>
+                            <div class="text-emerald-600 font-medium">Próximo encontro em 38 minutos</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 justify-center mt-8 w-full">
+                        <button onclick="hideModal()" class="flex-1 py-4 border border-gray-300 rounded-3xl font-medium text-gray-700">Ver no mapa</button>
+                        <button onclick="hideModal(); setTimeout(()=>{alert('✅ Encontro marcado com sucesso! Você receberá uma notificação no app.')}, 300)" 
+                                class="flex-1 py-4 bg-gradient-to-r from-violet-600 to-pink-500 text-white rounded-3xl font-semibold">Marcar encontro agora</button>
+                    </div>
+                </div>
+            `
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+       
+        function showFakeModal(message) {
+            const modal = document.getElementById('modal')
+            const content = document.getElementById('modal-content')
+            content.innerHTML = `
+                <div class="text-6xl mb-6">📍</div>
+                <h3 class="text-3xl font-bold">${message}</h3>
+                <p class="mt-4 text-gray-600">4 pessoas online agora mesmo nesta obra. Quer marcar um encontro?</p>
+                <div class="flex gap-4 justify-center my-8">
+                    <button onclick="hideModal()" class="px-8 py-3 border border-gray-300 rounded-3xl font-medium">Ver no mapa</button>
+                    <button onclick="hideModal()" class="px-8 py-3 bg-gradient-to-r from-violet-600 to-pink-500 text-white rounded-3xl font-semibold">Entrar no chat</button>
+                </div>
+                <p class="text-xs text-gray-400">Demo do app ArteLink</p>
+            `
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+       
+        function hideModal() {
+            const modal = document.getElementById('modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+       
+        // Initialize
+        window.onload = tailwindInit
+    </script>
+</body>
+</html
